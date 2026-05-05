@@ -1,0 +1,333 @@
+[
+  {
+    "type": "definition",
+    "text": "An entity is a real-world object or concept that can be distinctly identified in a system, such as a person, place, thing, or event."
+  },
+  {
+    "type": "definition",
+    "text": "A relationship represents an association between two or more entities, typically expressed using verbs."
+  },
+  {
+    "type": "definition",
+    "text": "An attribute is a property or characteristic that describes an entity."
+  },
+  {
+    "type": "definition",
+    "text": "Cardinality defines the number of instances of one entity that can be associated with instances of another entity."
+  },
+
+  {
+    "type": "entity",
+    "text": "Student is an entity representing a learner in an education system."
+  },
+  {
+    "type": "entity",
+    "text": "Teacher is an entity representing an instructor."
+  },
+  {
+    "type": "entity",
+    "text": "Course is an entity representing a subject or program of study."
+  },
+  {
+    "type": "entity",
+    "text": "User is an entity representing a person using a system."
+  },
+  {
+    "type": "entity",
+    "text": "Post is an entity representing content created by a user."
+  },
+  {
+    "type": "entity",
+    "text": "Comment is an entity representing feedback on a post."
+  },
+  {
+    "type": "entity",
+    "text": "Product is an entity representing an item for sale."
+  },
+  {
+    "type": "entity",
+    "text": "Order is an entity representing a purchase transaction."
+  },
+  {
+    "type": "entity",
+    "text": "Customer is an entity representing a buyer."
+  },
+  {
+    "type": "entity",
+    "text": "Doctor is an entity representing a healthcare provider."
+  },
+  {
+    "type": "entity",
+    "text": "Patient is an entity representing a person receiving medical care."
+  },
+  {
+    "type": "entity",
+    "text": "Appointment is an entity representing a scheduled meeting."
+  },
+  {
+    "type": "entity",
+    "text": "Employee is an entity representing a worker in an organization."
+  },
+  {
+    "type": "entity",
+    "text": "Department is an entity representing a division in an organization."
+  },
+  {
+    "type": "entity",
+    "text": "Invoice is an entity representing a billing document."
+  },
+  {
+    "type": "entity",
+    "text": "Payment is an entity representing a financial transaction."
+  },
+  {
+    "type": "entity",
+    "text": "Book is an entity representing a published work."
+  },
+  {
+    "type": "entity",
+    "text": "Author is an entity representing a writer."
+  },
+  {
+    "type": "entity",
+    "text": "Library is an entity representing a collection of books."
+  },
+  {
+    "type": "entity",
+    "text": "Vehicle is an entity representing a mode of transport."
+  },
+
+  {
+    "type": "relationship",
+    "text": "Student enrolls in Course."
+  },
+  {
+    "type": "relationship",
+    "text": "Teacher teaches Course."
+  },
+  {
+    "type": "relationship",
+    "text": "User creates Post."
+  },
+  {
+    "type": "relationship",
+    "text": "User likes Comment."
+  },
+  {
+    "type": "relationship",
+    "text": "Customer places Order."
+  },
+  {
+    "type": "relationship",
+    "text": "Order contains Product."
+  },
+  {
+    "type": "relationship",
+    "text": "Doctor treats Patient."
+  },
+  {
+    "type": "relationship",
+    "text": "Patient books Appointment."
+  },
+  {
+    "type": "relationship",
+    "text": "Employee works in Department."
+  },
+  {
+    "type": "relationship",
+    "text": "Author writes Book."
+  },
+  {
+    "type": "relationship",
+    "text": "Library stores Book."
+  },
+  {
+    "type": "relationship",
+    "text": "Customer makes Payment."
+  },
+
+  {
+    "type": "relationship",
+    "text": "Relationship verbs include enroll, register, assign, contain, include, has, have, submit, create, update, delete, manage, evaluate, teach, learn, buy, sell, deliver, process, track, review, approve, reject, generate, build, produce, design, develop, maintain, monitor, connect, link, associate."
+  },
+
+  {
+    "type": "attribute",
+    "text": "Student has attributes name, age, and roll number."
+  },
+  {
+    "type": "attribute",
+    "text": "Product has attributes name, price, and description."
+  },
+  {
+    "type": "attribute",
+    "text": "User has attributes username, email, and password."
+  },
+  {
+    "type": "attribute",
+    "text": "Order has attributes order_id, date, and total_amount."
+  },
+  {
+    "type": "attribute",
+    "text": "Patient has attributes name, age, and medical history."
+  },
+  {
+    "type": "attribute",
+    "text": "Employee has attributes id, salary, and position."
+  },
+  {
+    "type": "attribute",
+    "text": "Book has attributes title, author, and ISBN."
+  },
+  {
+    "type": "attribute",
+    "text": "Vehicle has attributes model, color, and registration number."
+  },
+  {
+    "type": "attribute",
+    "text": "Appointment has attributes date, time, and status."
+  },
+  {
+    "type": "attribute",
+    "text": "Invoice has attributes invoice_number, amount, and due_date."
+  },
+
+  {
+    "type": "cardinality",
+    "text": "One-to-one relationship means one instance of an entity is associated with only one instance of another entity."
+  },
+  {
+    "type": "cardinality",
+    "text": "One-to-many relationship means one instance of an entity is associated with multiple instances of another entity."
+  },
+  {
+    "type": "cardinality",
+    "text": "Many-to-many relationship means multiple instances of one entity are associated with multiple instances of another entity."
+  },
+  {
+    "type": "cardinality",
+    "text": "A teacher can teach many students but each student may be taught by one teacher."
+  },
+  {
+    "type": "cardinality",
+    "text": "A customer can place multiple orders but each order belongs to one customer."
+  },
+  {
+    "type": "cardinality",
+    "text": "A student can enroll in many courses and a course can have many students."
+  },
+  {
+    "type": "cardinality",
+    "text": "A user can create multiple posts but each post is created by one user."
+  },
+  {
+    "type": "cardinality",
+    "text": "A doctor can treat many patients but a patient may consult multiple doctors."
+  },
+  {
+    "type": "cardinality",
+    "text": "A department can have many employees but each employee belongs to one department."
+  },
+  {
+    "type": "cardinality",
+    "text": "An order can include multiple products and a product can appear in multiple orders."
+  },
+
+  {
+    "type": "pattern",
+    "text": "ENTITY verb ENTITY pattern: Student enrolls in Course."
+  },
+  {
+    "type": "pattern",
+    "text": "ENTITY has ATTRIBUTE pattern: Product has price."
+  },
+  {
+    "type": "pattern",
+    "text": "Passive voice pattern: Orders are placed by customers."
+  },
+  {
+    "type": "pattern",
+    "text": "Passive voice pattern: Courses are taught by teachers."
+  },
+  {
+    "type": "pattern",
+    "text": "Conjunction pattern: User creates posts and likes comments."
+  },
+  {
+    "type": "pattern",
+    "text": "Complex sentence pattern: A customer places an order and the order contains multiple products."
+  },
+  {
+    "type": "pattern",
+    "text": "Compound relationship pattern: A doctor diagnoses and treats patients."
+  },
+  {
+    "type": "pattern",
+    "text": "Synonym variation pattern: A user creates, generates, and publishes content."
+  },
+  {
+    "type": "pattern",
+    "text": "Attribute listing pattern: A product has name, price, and category."
+  },
+  {
+    "type": "pattern",
+    "text": "Implicit relationship pattern: Each student belongs to a course."
+  },
+
+  {
+    "type": "example",
+    "text": "A teacher teaches students."
+  },
+  {
+    "type": "example",
+    "text": "A user creates posts and likes comments."
+  },
+  {
+    "type": "example",
+    "text": "Orders are placed by customers."
+  },
+  {
+    "type": "example",
+    "text": "A product has price and name."
+  },
+  {
+    "type": "example",
+    "text": "A doctor treats patients and prescribes medicines."
+  },
+  {
+    "type": "example",
+    "text": "A student enrolls in multiple courses."
+  },
+  {
+    "type": "example",
+    "text": "A customer buys products and makes payments."
+  },
+  {
+    "type": "example",
+    "text": "Employees are assigned to departments."
+  },
+  {
+    "type": "example",
+    "text": "Books are written by authors."
+  },
+  {
+    "type": "example",
+    "text": "A library contains many books."
+  },
+  {
+    "type": "example",
+    "text": "A user updates profile and uploads images."
+  },
+  {
+    "type": "example",
+    "text": "A patient books an appointment with a doctor."
+  },
+  {
+    "type": "example",
+    "text": "An order includes multiple products."
+  },
+  {
+    "type": "example",
+    "text": "A system generates reports and tracks performance."
+  }
+]
