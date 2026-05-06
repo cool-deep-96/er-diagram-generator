@@ -18,5 +18,21 @@ TEST_CASES = [
     {
         "level": "hard",
         "input": "A student enrolls in courses and submits assignments while teachers evaluate assignments"
+    },
+    {
+        "level": "cardinality",
+        "input": "A customer places many orders"
+    },
+    {
+        "level": "weak",
+        "input": "An order item belongs to an order"
+    },
+    {
+        "level": "attribute",
+        "input": "A student has name, roll number, and email"
+    },
+    {
+        "level": "invalid",
+        "input": "Beautiful dashboard quickly and silently"
     }
 ]

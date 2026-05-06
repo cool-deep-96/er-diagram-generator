@@ -4,3 +4,6 @@ chromadb
 networkx
 numpy
 python-dotenv
+transformers
+torch
+accelerate

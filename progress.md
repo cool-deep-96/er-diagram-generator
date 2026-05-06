@@ -250,3 +250,5 @@ This is:
 
 
 cmd /c rmdir /s /q chroma_db
+
+.\venv\Scripts\python.exe -B tests\run_all.py

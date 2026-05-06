@@ -1,4 +1,5 @@
 import json
+
 from app.config.settings import DATA_PATH
 from app.knowledge.chroma_client import ChromaClient
 
@@ -9,13 +10,6 @@ class KnowledgeLoader:
         self.collection = self.client.get_collection()
 
     def load_knowledge(self):
-        
-        existing = self.collection.count()
-
-        if existing > 0:
-            print("Knowledge already loaded. Skipping...")
-            return
-        
         with open(DATA_PATH, "r") as f:
             data = json.load(f)
 
@@ -25,14 +19,18 @@ class KnowledgeLoader:
 
         for i, item in enumerate(data):
             documents.append(item["text"])
-            metadatas.append({"type": item["type"]})
+            metadatas.append({
+                "type": item.get("type", "unknown"),
+                "domain": item.get("domain", "general"),
+                "pattern": item.get("pattern", ""),
+                "confidence_hint": float(item.get("confidence_hint", 0.7)),
+            })
             ids.append(f"doc_{i}")
 
-        # Add to ChromaDB
-        self.collection.add(
+        self.collection.upsert(
             documents=documents,
             metadatas=metadatas,
-            ids=ids
+            ids=ids,
         )
 
         print("Knowledge base loaded into ChromaDB.")

@@ -329,5 +329,76 @@
   {
     "type": "example",
     "text": "A system generates reports and tracks performance."
+  },
+
+  {
+    "type": "pattern",
+    "domain": "general",
+    "pattern": "weak_entity",
+    "confidence_hint": 0.9,
+    "text": "Weak entity pattern: an entity that belongs to, depends on, or is identified by another entity often forms a weak relationship."
+  },
+  {
+    "type": "relationship",
+    "domain": "general",
+    "pattern": "weak_relationship",
+    "confidence_hint": 0.9,
+    "text": "Weak relationship verbs include belongs to, depends on, owned by, identified by, part of, contains, and includes."
+  },
+  {
+    "type": "relationship",
+    "domain": "general",
+    "pattern": "strong_relationship",
+    "confidence_hint": 0.85,
+    "text": "Strong relationship verbs represent direct business actions such as enrolls, places, submits, evaluates, teaches, creates, books, pays, and writes."
+  },
+  {
+    "type": "cardinality",
+    "domain": "general",
+    "pattern": "explicit_many",
+    "confidence_hint": 0.95,
+    "text": "Words such as many, multiple, several, list of, collection of, and more than one usually indicate many-side cardinality."
+  },
+  {
+    "type": "cardinality",
+    "domain": "general",
+    "pattern": "explicit_one",
+    "confidence_hint": 0.95,
+    "text": "Words such as one, single, each, every, exactly one, and only one usually indicate one-side cardinality."
+  },
+  {
+    "type": "attribute",
+    "domain": "general",
+    "pattern": "has_attribute",
+    "confidence_hint": 0.85,
+    "text": "When a sentence says an entity has name, id, email, age, price, date, status, or amount, those nouns are often attributes instead of separate entities."
+  },
+  {
+    "type": "entity",
+    "domain": "education",
+    "pattern": "domain_entity",
+    "confidence_hint": 0.9,
+    "text": "Assignment is an entity in an education system representing submitted academic work."
+  },
+  {
+    "type": "relationship",
+    "domain": "education",
+    "pattern": "domain_relationship",
+    "confidence_hint": 0.9,
+    "text": "Student submits Assignment and Teacher evaluates Assignment are education-domain ER relationships."
+  },
+  {
+    "type": "entity",
+    "domain": "ecommerce",
+    "pattern": "weak_entity",
+    "confidence_hint": 0.9,
+    "text": "OrderItem is often a weak entity because it depends on Order and Product for identification."
+  },
+  {
+    "type": "relationship",
+    "domain": "ecommerce",
+    "pattern": "multiple_relationship",
+    "confidence_hint": 0.85,
+    "text": "A Customer can place Orders, make Payments, and review Products; multiple relationships can exist in the same requirement."
   }
 ]
