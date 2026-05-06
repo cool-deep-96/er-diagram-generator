@@ -21,11 +21,12 @@ OLLAMA_MODEL = "gemma2:2b"
 OLLAMA_TIMEOUT_SECONDS = 30
 
 # Hugging Face Transformers backend
-HF_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
-HF_DEVICE = "auto"
+HF_MODEL = "Qwen/Qwen2.5-1.5B-Instruct" # 3GB
+# HF_MODEL = "Qwen/Qwen2.5-0.5B-Instruct" # 1GB
+HF_DEVICE = "cuda" # cuda -> to use gpu or auto -> any device
 HF_MAX_NEW_TOKENS = 512
 HF_TEMPERATURE = 0.1
-HF_LOCAL_FILES_ONLY = True
+HF_LOCAL_FILES_ONLY = True # False -> only first time to download otherwise Keep true
 
 # When True, the selected SLM refines every pipeline run.
 # When False, the behavior tree only calls it as a fallback/refinement step.

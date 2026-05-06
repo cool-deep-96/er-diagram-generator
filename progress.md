@@ -252,3 +252,44 @@ This is:
 cmd /c rmdir /s /q chroma_db
 
 .\venv\Scripts\python.exe -B tests\run_all.py
+
+
+.\venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available()); print(torch.version.cuda)"
+
+
+LLM_PROVIDER = "huggingface"
+HF_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+HF_DEVICE = "cuda"
+HF_LOCAL_FILES_ONLY = False
+
+HF_LOCAL_FILES_ONLY = True
+
+From project root:
+
+```powershell
+.\venv\Scripts\activate
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Run main demo:
+
+```powershell
+python -B app\main.py
+```
+
+Run all tests:
+
+```powershell
+python -B tests\run_all.py
+```
+
+Optional GPU check:
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available()); print(torch.version.cuda); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'no gpu')"
+```
