@@ -32,5 +32,6 @@ class PipelineRunner:
                 f"{source} --{data['label']} "
                 f"[{data.get('cardinality')}, {data.get('strength')}, {data.get('confidence')}]--> {target}"
             )
+        print(f"Time Taken: {result['time_taken_seconds']:.3f} seconds")
 
         return result["er_json"]

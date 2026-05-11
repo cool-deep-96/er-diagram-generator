@@ -24,6 +24,7 @@ def main():
             f"{source} --{data['label']} "
             f"[{data.get('cardinality')}, {data.get('strength')}, {data.get('confidence')}]--> {target}"
         )
+    print(f"Time Taken: {result['time_taken_seconds']:.3f} seconds")
 
 
 if __name__ == "__main__":

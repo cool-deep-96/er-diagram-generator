@@ -1,3 +1,5 @@
+import time
+
 from app.behaviour_tree.engine import BehaviourTreeEngine
 from app.config.settings import ACCEPT_THRESHOLD, WARN_THRESHOLD
 from app.graph_builder.er_graph import ERGraphBuilder
@@ -28,6 +30,7 @@ class ERPipeline:
         )
 
     def run(self, text: str):
+        start_time = time.perf_counter()
         self.loader.load_knowledge()
         context = self._prepare_context(text)
         success, er_json = self.engine.run(context)
@@ -42,11 +45,14 @@ class ERPipeline:
 
         graph_builder = ERGraphBuilder()
         graph = graph_builder.build(er_json.get("relationships", []))
+        elapsed = time.perf_counter() - start_time
+        context["time_taken_seconds"] = round(elapsed, 3)
         return {
             "success": success,
             "er_json": er_json,
             "graph": graph,
             "context": context,
+            "time_taken_seconds": round(elapsed, 3),
         }
 
     def _prepare_context(self, text: str):
