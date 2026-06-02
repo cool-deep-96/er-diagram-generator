@@ -400,5 +400,61 @@
     "pattern": "multiple_relationship",
     "confidence_hint": 0.85,
     "text": "A Customer can place Orders, make Payments, and review Products; multiple relationships can exist in the same requirement."
+  },
+  {
+    "type": "pattern",
+    "domain": "general",
+    "pattern": "multi_sentence_requirement",
+    "confidence_hint": 0.9,
+    "text": "A requirement can contain multiple sentences; entities, attributes, relationships, and cardinality evidence should be merged across the full paragraph."
+  },
+  {
+    "type": "pattern",
+    "domain": "general",
+    "pattern": "described_by_attribute",
+    "confidence_hint": 0.9,
+    "text": "Sentences such as Books are described by title and pages indicate that title and pages are attributes of Book."
+  },
+  {
+    "type": "pattern",
+    "domain": "general",
+    "pattern": "multi_object_relationship",
+    "confidence_hint": 0.88,
+    "text": "A single verb can connect one entity to several object entities, such as Library contains Books, Authors, and Patrons."
+  },
+  {
+    "type": "pattern",
+    "domain": "general",
+    "pattern": "pronoun_reference",
+    "confidence_hint": 0.85,
+    "text": "Pronouns such as it, they, them, and their may refer to recently mentioned entities in earlier requirement sentences."
+  },
+  {
+    "type": "cardinality",
+    "domain": "general",
+    "pattern": "reciprocal_many_to_many",
+    "confidence_hint": 0.92,
+    "text": "If one sentence says an entity has many of another entity and a later sentence says the reverse also has many, the relationship is often many-to-many."
+  },
+  {
+    "type": "entity",
+    "domain": "library",
+    "pattern": "domain_entity",
+    "confidence_hint": 0.9,
+    "text": "Library, Book, Author, and Patron are common entities in a library management ER model."
+  },
+  {
+    "type": "attribute",
+    "domain": "library",
+    "pattern": "domain_attribute",
+    "confidence_hint": 0.9,
+    "text": "Library attributes can include libname and location; Book attributes can include title and pages; Author attributes can include authname; Patron attributes can include patname and patweight."
+  },
+  {
+    "type": "relationship",
+    "domain": "library",
+    "pattern": "domain_relationship",
+    "confidence_hint": 0.9,
+    "text": "In a library ER model, a Library can hold many Books and a Book can appear in many Libraries."
   }
 ]

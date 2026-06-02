@@ -14,9 +14,11 @@ class DependencyMapper:
                 continue
 
             subject = self._find_subject(token)
-            obj = self._find_object(token)
+            objects = self._find_objects(token)
 
-            if subject and obj:
+            for obj in objects:
+                if not subject or not obj:
+                    continue
                 relations.append({
                     "entity_1": subject,
                     "relationship": token.lemma_.lower(),
@@ -41,14 +43,22 @@ class DependencyMapper:
 
         return None
 
-    def _find_object(self, token):
+    def _find_objects(self, token):
+        objects = []
         for child in token.children:
             if child.dep_ in ["dobj", "attr", "oprd"]:
-                return child.lemma_.lower()
+                objects.extend(self._token_with_conjuncts(child))
 
             if child.dep_ == "prep":
                 for subchild in child.children:
                     if subchild.dep_ == "pobj":
-                        return subchild.lemma_.lower()
+                        objects.extend(self._token_with_conjuncts(subchild))
 
-        return None
+        return list(dict.fromkeys(objects))
+
+    def _token_with_conjuncts(self, token):
+        values = [token.lemma_.lower()]
+        for child in token.children:
+            if child.dep_ == "conj":
+                values.extend(self._token_with_conjuncts(child))
+        return values
