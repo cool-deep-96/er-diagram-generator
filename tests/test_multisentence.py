@@ -6,6 +6,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from app.pipeline import ERPipeline
+from tests.helpers import attribute_pairs, entity_names, relationship_map
 
 
 LIBRARY_REQUIREMENT = (
@@ -23,13 +24,8 @@ def test_library_requirement():
     result = ERPipeline(use_slm=False).run(LIBRARY_REQUIREMENT)
     er_json = result["er_json"]
 
-    entities = {item["name"] for item in er_json["entities"]}
-    assert {"library", "book", "author", "patron"} <= entities
+    assert {"library", "book", "author", "patron"} <= entity_names(er_json)
 
-    attributes = {
-        (item["entity"], item["name"])
-        for item in er_json["attributes"]
-    }
     assert {
         ("library", "libname"),
         ("library", "location"),
@@ -38,12 +34,9 @@ def test_library_requirement():
         ("author", "authname"),
         ("patron", "patname"),
         ("patron", "patweight"),
-    } <= attributes
+    } <= attribute_pairs(er_json)
 
-    relationships = {
-        (item["source"], item["target"], item["name"]): item
-        for item in er_json["relationships"]
-    }
+    relationships = relationship_map(er_json)
     assert ("library", "book", "contain") in relationships
     assert ("library", "author", "contain") in relationships
     assert ("library", "patron", "contain") in relationships
