@@ -1,4 +1,4 @@
-## Weight Assignment Heuristic – Documentation Notes
+## Weight Normalization Heuristic
 
 ### 1. Problem Statement
 Given a token (entity, relationship, cardinality, or attribute) extracted from natural language, we must compute a **confidence score** \( C \in [0,1] \) that reflects the reliability of the token’s type classification and its relevance to the ER model.  
@@ -67,7 +67,7 @@ Final confidence = **0.883**
 ### 8. Limitations and Future Work
 
 - **Static weights** – currently not adaptive to domain or token type. Could be tuned via grid search on a labelled validation set.
-- **Linear fusion** – assumes independence and linear additivity; non‑linear methods (e.g., product of experts, Dempster‑Shafer) could be explored.
+- **Linear fusion** – assumes independence and linear additivity; non‑linear methods could be explored.
 - **Source correlation** – no penalty for overlapping evidence; e.g., dependency and RAG may retrieve the same underlying fact.
 
 Nevertheless, this heuristic has proven effective for the ER extraction pipeline, balancing simplicity and performance.

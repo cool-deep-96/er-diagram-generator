@@ -534,7 +534,44 @@ Expected relationship:
 - Handles multiple relationships using `MultiDiGraph`.
 - Includes confidence and evidence for explainability.
 
-## 15. Current Limitations
+## 15. Multi-Line Requirement Support With Shared Context
+
+Real requirements are often written as multiple sentences instead of one simple line. For example:
+
+```text
+A library contains libraries, books, authors and patrons.
+Libraries are described by libname and location.
+Books are described by title and pages.
+A library can hold many books.
+The book can appear in many libraries.
+```
+
+To support this style, the pipeline uses a `shared context object` for the complete requirement. Instead of treating every sentence as an isolated input, each sentence is processed individually and then merged into one common ER context.
+
+The shared context stores:
+
+- discovered entities across all sentences
+- normalized singular entity names, such as `Books` to `book`
+- attributes found from patterns like `described by`
+- relationships discovered in different sentences
+- recent entities for resolving references such as `it`, `they`, and `them`
+- combined cardinality evidence, such as two opposite `many` relationships becoming `M:N`
+- retrieved RAG knowledge for both sentence-level and paragraph-level understanding
+
+This is useful because ER requirements often distribute information across sentences. One sentence may introduce entities, another may define attributes, and later sentences may describe cardinality. A shared context allows the system to remember earlier information and use it while processing later sentences.
+
+For this project, shared context improves:
+
+- multi-sentence requirement handling
+- pronoun and reference resolution
+- attribute extraction from descriptive sentences
+- relationship merging across repeated entity pairs
+- stronger cardinality inference
+- explainability, because evidence can be tracked from sentence to sentence
+
+This makes the system closer to real-world requirement analysis, where users describe database requirements in paragraphs rather than isolated sentences.
+
+## 16. Current Limitations
 
 - Cardinality is still basic for complex sentences.
 - Attribute detection is rule-assisted and can be improved with better SLM prompts.
@@ -543,7 +580,7 @@ Expected relationship:
 - spaCy dependency parsing can miss complex or unusual sentence structures.
 - Chroma retrieval quality depends on the size and quality of `knowledge_base.json`.
 
-## 16. Future Improvements
+## 17. Future Improvements
 
 - Add better schema validation for SLM JSON output.
 - Add stronger cardinality reasoning using SLM + RAG examples.
@@ -554,7 +591,7 @@ Expected relationship:
 - Store SLM evidence inside token-level scores.
 - Add domain-specific knowledge packs, such as education, ecommerce, hospital, and library.
 
-## 17. How To Run
+## 18. How To Run
 
 Install dependencies:
 
@@ -582,6 +619,6 @@ LLM_PROVIDER = "huggingface"
 # LLM_PROVIDER = "none"
 ```
 
-## 18. One-Line Summary
+## 19. One-Line Summary
 
 This project is a hybrid ER modeling assistant that combines rules, dependency parsing, RAG, local SLM inference, behavior-tree decision control, and graph generation to convert natural-language requirements into structured ER JSON and graph output.
