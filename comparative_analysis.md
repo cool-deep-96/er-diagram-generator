@@ -36,7 +36,22 @@
 | **Machine learning component** |  Local SLM (Hugging Face / Ollama) for refinement and implicit relationship inference | No ML – purely symbolic rules |
 |**Multi‑sentence / context** |  Shared context object across multiple inputs; entities/relationships are merged incrementally | Single sentence only – no cross‑sentence merging |
 
-### 3. Strengths and Limitations
+## 3. Behaviour Tree – A Key Differentiator
+
+Our system uses a **Behaviour Tree** (implemented in `app/behaviour_tree/`) to control the execution flow. This provides several advantages over the linear, hard‑coded pipeline used in the paper:
+
+| Behaviour Tree Feature | Benefit |
+|------------------------|---------|
+| `SequenceNode` | Guarantees that validation, SLM refinement, and JSON building happen in strict order; early failure stops the pipeline cleanly. |
+| `FallbackDecorator` | If simple rule‑based validation (`HasRelationshipNode`) fails, the tree automatically retries with SLM refinement. |
+| `ConfidenceThresholdDecorator` | The SLM is invoked only when overall confidence falls below a threshold (or always, depending on `SLM_ALWAYS_REFINE`). |
+| `CacheDecorator` | SLM results are cached – repeated runs on similar input do not re‑query the LLM, saving time. |
+| `RetryDecorator` | On transient SLM failures, the node is retried once before giving up. |
+| `ExplainDecorator` | Every step is logged (success/failure), producing a trace that explains why the pipeline reached its final output. |
+
+The paper’s implementation has no equivalent – it follows a rigid sequence of tokenisation → tagging → chunking → parsing → rule application. There is no conditional logic, no fallback, no caching, and no ability to skip expensive steps when confidence is already high.
+
+### 4. Strengths and Limitations
 
 #### Proposed System
 **Strengths:**
@@ -61,11 +76,11 @@
 - **Poor handling of conjunctions and complex sentences** – e.g., “enrolls and submits” may be partially missed.
 - **No learning or adaptation** – adding new knowledge requires manual rule writing.
 
-### 4. Conclusion
+### 5. Conclusion
 
 Proposed System represents a **significant evolution** beyond the purely heuristic approach described by Btoush and Hammad. By integrating dependency parsing, a retrievable knowledge base, and a local SLM, we achieve higher robustness, explainability, and adaptability. The addition of a shared context object also enables multi‑sentence requirement processing – a limitation that the original paper explicitly acknowledges. While the paper’s simple rules for primary key detection remain valuable, our hybrid architecture offers a more practical foundation for real‑world ER extraction from natural language.
 
-### 5. Future Scope
+### 6. Future Scope
 
 Building on this comparison, the following enhancements are planned to further surpass the state‑of‑the‑art:
 
