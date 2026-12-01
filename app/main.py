@@ -10,21 +10,43 @@ from app.pipeline import ERPipeline
 
 
 def main():
-    text = "A student enrolls in courses and submits assignments while teachers evaluate assignments"
     pipeline = ERPipeline(use_slm=True)
-    result = pipeline.run(text)
+    json_generator = JSONGenerator()
 
-    print("Input:", text)
-    print("\n--- ER JSON ---")
-    print(JSONGenerator().dumps(result["er_json"]))
+    print("Interactive ER requirement parser")
+    print("Enter 'quit' or 'exit' to stop.\n")
 
-    print("\n--- Graph Edges ---")
-    for source, target, _key, data in result["graph"].edges(keys=True, data=True):
-        print(
-            f"{source} --{data['label']} "
-            f"[{data.get('cardinality')}, {data.get('strength')}, {data.get('confidence')}]--> {target}"
-        )
-    print(f"Time Taken: {result['time_taken_seconds']:.3f} seconds")
+    while True:
+        try:
+            text = input("Type your query: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting.")
+            break
+
+        if text.lower() in {"quit", "exit"}:
+            print("Exiting.")
+            break
+        if not text:
+            print("Please enter a requirement sentence.\n")
+            continue
+
+        result = pipeline.run(text)
+        print("\n--- ER JSON ---")
+        print(json_generator.dumps(result["er_json"]))
+
+        print("\n--- Graph Edges ---")
+        graph = result["graph"]
+        if graph.number_of_edges() == 0:
+            print("<no graph edges>")
+        else:
+            for source, target, _key, data in graph.edges(keys=True, data=True):
+                print(
+                    f"{source} --{data['label']} "
+                    f"[{data.get('cardinality')}, {data.get('strength')}, "
+                    f"{data.get('confidence')}]--> {target}"
+                )
+        print(f"Success: {result['success']}")
+        print(f"Time Taken: {result['time_taken_seconds']:.3f} seconds\n")
 
 
 if __name__ == "__main__":
